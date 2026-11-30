@@ -23,7 +23,6 @@ export default function Section({ id, index, title, children }) {
       variants={stagger(0.1)}
     >
       <motion.h2 variants={fadeUp} className="mb-10 flex items-center gap-3 text-2xl font-bold text-white sm:text-3xl">
-        <span className="font-mono text-lg text-accent">{index}.</span>
         {title}
         <motion.span
           className="ml-4 h-px flex-1 origin-left bg-border"
