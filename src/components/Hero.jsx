@@ -81,7 +81,7 @@ export default function Hero() {
 
         <motion.div initial="hidden" animate="show" variants={stagger(0.12, 0.15)} className="max-w-xl">
           <motion.p variants={fadeUp} className="font-mono text-sm text-accent sm:text-base">
-            Hi, my name is
+            Hi, I'm
           </motion.p>
           <motion.h1 variants={fadeUp} className="mt-1 text-4xl font-bold tracking-tight text-white sm:text-6xl">
             {profile.name}.

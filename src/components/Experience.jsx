@@ -27,7 +27,7 @@ export default function Experience() {
                 <p className="font-mono text-xs text-slate-500">Relevant coursework</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {job.coursework.map((c) => (
-                    <span key={c} className="rounded border border-border bg-surface/60 px-3 py-1 font-mono text-xs text-slate-300">
+                    <span key={c} className="rounded border border-border bg-surface/60 px-3 py-1 font-mono text-xs text-slate-300 transition-[border-color,transform] duration-200 motion-safe:hover:-translate-y-0.5hover:border-accent/60">
                       {c}
                     </span>
                   ))}

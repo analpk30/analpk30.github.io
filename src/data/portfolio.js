@@ -38,7 +38,7 @@ export const experience = [
   {
     title: 'Software Engineer',
     org: 'Deutsche Bank',
-    period: 'Sept 2025 — Present',
+    period: 'Sept 2025 — Oct 2026',
     points: [
       'Developed Python automation workflows to collect, transform and consolidate 100K–1.4M+ company records from APIs, databases, spreadsheets and cloud storage, reducing processing time from 20 hours to about 20 minutes through algorithm optimization.',
       'Built and enhanced CI/CD pipelines for automated builds and cloud deployments, reducing a manual 4-step deployment process to a streamlined 2-step workflow across cloud environments.',
