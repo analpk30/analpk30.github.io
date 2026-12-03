@@ -8,6 +8,7 @@ import Projects from './components/Projects'
 import Accomplishments from './components/Accomplishments'
 import Contact from './components/Contact'
 import CustomCursor from './components/CustomCursor'
+import Terminal from './components/Terminal'
 import { ArrowUpIcon } from './components/Icons'
 import { profile } from './data/portfolio'
 import { useSmoothScroll } from './lib/useSmoothScroll'
@@ -31,6 +32,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
       <CustomCursor />
+      <Terminal />
       <Navbar />
       <main>
         <Hero />
@@ -60,6 +62,8 @@ export default function App() {
             </span>
           </a>
         </div>
+        {/* clue for the terminal easter egg; mouse/trackpad devices only */}
+        <p className="mt-4 hidden text-slate-600 pointer-fine:block">press ` for terminal</p>
       </footer>
     </MotionConfig> 
   )
