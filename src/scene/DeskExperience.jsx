@@ -323,6 +323,41 @@ const DeskScene = memo(function DeskScene({ triggerRef, apiRef, onReady, onDone,
     })
   }
 
+  // terminal easter egg ("chaos"): knock a small item off the desk, then "self-heal" it
+  useEffect(() => {
+    let tl
+    const onChaos = ({ detail }) => {
+      if (mode.current === 'intro') return // still assembling: nothing to knock over
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        detail.reason = 'chaos monkey is resting (reduced motion is on)'
+        return
+      }
+      if (tl?.isActive()) {
+        detail.reason = 'one incident at a time, please'
+        return
+      }
+      const names = { mouse: 'the mouse', speakerL: 'the left speaker', speakerR: 'the right speaker', plant: 'the plant' }
+      const ids = Object.keys(names)
+      const id = ids[Math.floor(Math.random() * ids.length)]
+      const { outer } = flights.current[id]
+      const [x, y, z] = FLIGHTS.find((f) => f.id === id).to.p
+      const rest = FLIGHTS.find((f) => f.id === id).to.r
+      tl = gsap
+        .timeline()
+        .to(outer.position, { y: y + 0.18, z: z + 0.25, duration: 0.35, ease: 'power2.out' })
+        .to(outer.position, { y: y - 0.55, z: z + 0.55, duration: 0.55, ease: 'power2.in' })
+        .to(outer.rotation, { x: rest[0] + 2.4, z: rest[2] + 1.2, duration: 0.9, ease: 'none' }, 0)
+        .to(outer.position, { x, y, z, duration: 1.1, ease: 'back.out(1.4)' }, '+=1.2')
+        .to(outer.rotation, { x: rest[0], y: rest[1], z: rest[2], duration: 1.1, ease: 'power3.inOut' }, '<')
+      detail.item = names[id]
+    }
+    window.addEventListener('desk:chaos', onChaos)
+    return () => {
+      window.removeEventListener('desk:chaos', onChaos)
+      tl?.kill()
+    }
+  }, [])
+
   // controls start disabled; touch: vertical swipes keep scrolling the page, horizontal swipes rotate
   useEffect(() => {
     const c = controls.current

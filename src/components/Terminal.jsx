@@ -1,34 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE } from './Section'
-import { profile, projects } from '../data/portfolio'
+import { findCommand } from '../lib/terminalCommands'
 
-const COMMANDS = {
-  help: {
-    about: 'list commands',
-    run: () => Object.entries(COMMANDS).map(([name, c]) => `${name.padEnd(10)}${c.about}`),
-  },
-  projects: {
-    about: 'show my projects',
-    run: () => projects.map((p) => `• ${p.title}${p.status ? ` (${p.status})` : ''}`),
-  },
-  resume: {
-    about: 'open my resume',
-    run: () => {
-      window.open(profile.resumeUrl, '_blank', 'noopener')
-      return ['opening resume in a new tab…']
-    },
-  },
-  clear: { about: 'clear the screen', run: () => [] },
-}
-
-const WELCOME = [{ output: ['Welcome! Type "help" to see the commands.'] }]
+// Easter egg: press ` to open a bottom-drawer terminal. Not a real shell: it matches what is
+// typed against the commands in lib/terminalCommands.js and prints their lines as plain text.
+const WELCOME = [{ id: 0, output: ['Welcome! Type "help" to see the commands.'] }]
+const TONES = { ok: 'text-accent', error: 'text-red-400' }
 
 export default function Terminal({ open, setOpen }) {
   const [value, setValue] = useState('')
   const [history, setHistory] = useState(WELCOME)
   const inputRef = useRef(null)
   const logRef = useRef(null)
+  const timers = useRef([]) // pending lines of animated commands
+  const nextId = useRef(1)
+
+  const cancelTimers = () => timers.current.splice(0).forEach(clearTimeout)
+  useEffect(() => cancelTimers, [])
 
   useEffect(() => {
     const onKey = (e) => {
@@ -56,14 +45,37 @@ export default function Terminal({ open, setOpen }) {
     if (log) log.scrollTop = log.scrollHeight
   }, [history, open])
 
+  const addEntry = (entry) => {
+    const id = nextId.current++
+    setHistory((h) => [...h, { id, output: [], ...entry }])
+    return id
+  }
+  const tools = { close: () => setOpen(false), print: (output) => addEntry({ output }) }
+
+  // animated commands: add one line every `delay` ms, then run the follow-up
+  const stream = (id, { lines, delay, after }) =>
+    lines.forEach((line, i) => {
+      timers.current.push(
+        setTimeout(() => {
+          setHistory((h) => h.map((entry) => (entry.id === id ? { ...entry, output: [...entry.output, line] } : entry)))
+          if (i === lines.length - 1) after?.(tools)
+        }, delay * (i + 1))
+      )
+    })
+
   const onSubmit = (e) => {
     e.preventDefault()
-    const input = value.trim().toLowerCase()
+    const input = value.trim().toLowerCase().replace(/\s+/g, ' ')
     setValue('')
-    if (input === 'clear') return setHistory([])
-    const command = Object.hasOwn(COMMANDS, input) ? COMMANDS[input] : null
-    const output = !input ? [] : command ? command.run() : [`command not found: ${input}. Try "help".`]
-    setHistory((h) => [...h, { input, output }])
+    if (input === 'clear') {
+      cancelTimers()
+      return setHistory([])
+    }
+    if (!input) return addEntry({ input })
+    const command = findCommand(input)
+    const result = command ? command.run() : [`command not found: ${input}. Try "help".`]
+    if (Array.isArray(result)) return addEntry({ input, output: result })
+    stream(addEntry({ input }), result)
   }
 
   return (
@@ -90,16 +102,16 @@ export default function Terminal({ open, setOpen }) {
 
           <div ref={logRef} className="flex-1 overflow-y-auto overscroll-contain px-4 py-3">
             <div aria-live="polite">
-              {history.map((entry, i) => (
-                <div key={i} className="mb-2">
+              {history.map((entry) => (
+                <div key={entry.id} className="mb-2">
                   {entry.input !== undefined && (
                     <p className="text-slate-200">
                       <span className="text-accent">$</span> {entry.input}
                     </p>
                   )}
                   {entry.output.map((line, j) => (
-                    <p key={j} className="whitespace-pre-wrap text-slate-400">
-                      {line}
+                    <p key={j} className={`whitespace-pre-wrap ${TONES[line.tone] ?? 'text-slate-400'}`}>
+                      {line.text ?? line}
                     </p>
                   ))}
                 </div>
