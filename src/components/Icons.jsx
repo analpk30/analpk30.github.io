@@ -44,3 +44,9 @@ export const ArrowUpIcon = () => (
     <path d="M12 19V5M5 12l7-7 7 7" />
   </svg>
 )
+
+export const TerminalIcon = () => (
+  <svg viewBox="0 0 24 24" {...base}>
+    <path d="m4 17 6-6-6-6M12 19h8" />
+  </svg>
+)

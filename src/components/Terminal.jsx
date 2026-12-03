@@ -24,8 +24,7 @@ const COMMANDS = {
 
 const WELCOME = [{ output: ['Welcome! Type "help" to see the commands.'] }]
 
-export default function Terminal() {
-  const [open, setOpen] = useState(false)
+export default function Terminal({ open, setOpen }) {
   const [value, setValue] = useState('')
   const [history, setHistory] = useState(WELCOME)
   const inputRef = useRef(null)
@@ -41,7 +40,7 @@ export default function Terminal() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [setOpen])
 
   // focus the prompt on open; hand focus back on close
   useEffect(() => {

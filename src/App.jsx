@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { MotionConfig, motion, useScroll, useSpring } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -9,7 +10,7 @@ import Accomplishments from './components/Accomplishments'
 import Contact from './components/Contact'
 import CustomCursor from './components/CustomCursor'
 import Terminal from './components/Terminal'
-import { ArrowUpIcon } from './components/Icons'
+import { ArrowUpIcon, TerminalIcon } from './components/Icons'
 import { profile } from './data/portfolio'
 import { useSmoothScroll } from './lib/useSmoothScroll'
 
@@ -24,15 +25,22 @@ function ScrollProgress() {
   )
 }
 
+// round icon button with a pop-up label (footer)
+const ICON_BUTTON =
+  'group relative rounded-full border border-border p-2.5 text-slate-400 transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent'
+const TOOLTIP =
+  'pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded border border-border bg-surface px-2.5 py-1 whitespace-nowrap text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+
 export default function App() {
   useSmoothScroll()
+  const [terminalOpen, setTerminalOpen] = useState(false)
 
   return (
     // reducedMotion="user": Motion drops transform animations for users who ask for less motion
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
       <CustomCursor />
-      <Terminal />
+      <Terminal open={terminalOpen} setOpen={setTerminalOpen} />
       <Navbar />
       <main>
         <Hero />
@@ -48,22 +56,25 @@ export default function App() {
           <span>
             Designed & built by {profile.name} · © {new Date().getFullYear()}
           </span>
-          <a
-            href="#top"
-            aria-label="Back to top"
-            className="group relative rounded-full border border-border p-2.5 text-slate-400 transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent"
-          >
+          <a href="#top" aria-label="Back to top" className={ICON_BUTTON}>
             <ArrowUpIcon />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded border border-border bg-surface px-2.5 py-1 whitespace-nowrap text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-            >
+            <span aria-hidden="true" className={TOOLTIP}>
               back to top
             </span>
           </a>
+          {/* mouse/trackpad devices only; the ` key opens it too */}
+          <button
+            type="button"
+            onClick={() => setTerminalOpen(true)}
+            aria-label="Open terminal"
+            className={`${ICON_BUTTON} hidden pointer-fine:block`}
+          >
+            <TerminalIcon />
+            <span aria-hidden="true" className={TOOLTIP}>
+              terminal
+            </span>
+          </button>
         </div>
-        {/* clue for the terminal easter egg; mouse/trackpad devices only */}
-        <p className="mt-4 hidden text-slate-600 pointer-fine:block">press ` for terminal</p>
       </footer>
     </MotionConfig> 
   )
