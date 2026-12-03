@@ -42,8 +42,10 @@ export default function App() {
         <Contact />
       </main>
       <footer className="border-t border-border py-8 text-center font-mono text-xs text-slate-500">
-        Designed & built by {profile.name} · © {new Date().getFullYear()}
-        <div className="mt-6 flex justify-center">
+        <div className="flex flex-wrap items-center justify-center gap-3 px-6">
+          <span>
+            Designed & built by {profile.name} · © {new Date().getFullYear()}
+          </span>
           <a
             href="#top"
             aria-label="Back to top"
