@@ -20,7 +20,7 @@ function currentSection() {
   return passed.at(-1)?.href ?? ''
 }
 
-export default function Navbar() {
+export default function Navbar({ onOpenTerminal }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -50,7 +50,7 @@ export default function Navbar() {
       {/* links centred in the bar (Apple-style); on mobile only the menu toggle, at the right */}
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-end px-6 md:justify-center">
         <motion.ul
-          className="hidden items-center gap-11 font-mono text-[15px] md:flex"
+          className="hidden items-center gap-6 font-mono text-[15px] md:flex lg:gap-11"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } } }}
@@ -71,6 +71,13 @@ export default function Navbar() {
               </a>
             </motion.li>
           ))}
+          {/* opens the terminal window; mouse/trackpad devices only, like the footer icon */}
+          <motion.li variants={{ hidden: { opacity: 0, y: -10 }, show: { opacity: 1, y: 0 } }} className="hidden pointer-fine:block">
+            <button type="button" onClick={onOpenTerminal} className="group relative text-slate-400 transition-colors hover:text-accent">
+              Terminal
+              <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
+            </button>
+          </motion.li>
         </motion.ul>
 
         <motion.button

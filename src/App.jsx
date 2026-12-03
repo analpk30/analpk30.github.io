@@ -41,7 +41,7 @@ export default function App() {
       <ScrollProgress />
       <CustomCursor />
       <Terminal open={terminalOpen} setOpen={setTerminalOpen} />
-      <Navbar />
+      <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
       <main>
         <Hero />
         <About />

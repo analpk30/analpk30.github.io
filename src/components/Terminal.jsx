@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { EASE } from './Section'
 import { findCommand } from '../lib/terminalCommands'
 
-// Easter egg: press ` to open a bottom-drawer terminal. Not a real shell: it matches what is
+// Easter egg: press ` to open a floating terminal window. Not a real shell: it matches what is
 // typed against the commands in lib/terminalCommands.js and prints their lines as plain text.
 const WELCOME = [{ id: 0, output: ['Welcome! Type "help" to see the commands.'] }]
 const TONES = { ok: 'text-accent', error: 'text-red-400' }
@@ -84,16 +84,17 @@ export default function Terminal({ open, setOpen }) {
         <motion.div
           role="dialog"
           aria-label="Terminal"
-          initial={{ y: '100%' }}
-          animate={{ y: 0 }}
-          exit={{ y: '100%' }}
-          transition={{ duration: 0.35, ease: EASE }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.25, ease: EASE }}
           onClick={() => inputRef.current?.focus({ preventScroll: true })}
           data-lenis-prevent // the wheel scrolls the terminal, not the page
-          // below the custom cursor (z-100), above the navbar (z-50)
-          className="fixed inset-x-0 bottom-0 z-[70] flex h-[34vh] min-h-56 flex-col border-t border-accent/60 bg-bg/95 font-mono text-sm backdrop-blur"
+          // floating window: fixed size, shrinking only when the screen can't hold it.
+          // Below the custom cursor (z-100), above the navbar (z-50).
+          className="fixed right-4 bottom-4 z-[70] flex h-[360px] max-h-[calc(100svh-6rem)] w-[440px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-accent/50 bg-bg/80 font-mono text-[13px] shadow-2xl shadow-black/60 backdrop-blur-md sm:right-6 sm:bottom-6"
         >
-          <div className="flex items-center justify-between border-b border-border px-4 py-2 text-xs text-slate-500">
+          <div className="flex items-center justify-between border-b border-border px-4 py-2 text-xs text-slate-400">
             <span>visitor@portfolio · esc to close</span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close terminal" className="px-2 text-base hover:text-accent">
               ×
@@ -110,7 +111,7 @@ export default function Terminal({ open, setOpen }) {
                     </p>
                   )}
                   {entry.output.map((line, j) => (
-                    <p key={j} className={`whitespace-pre-wrap ${TONES[line.tone] ?? 'text-slate-400'}`}>
+                    <p key={j} className={`break-words whitespace-pre-wrap ${TONES[line.tone] ?? 'text-slate-300'}`}>
                       {line.text ?? line}
                     </p>
                   ))}
@@ -128,7 +129,7 @@ export default function Terminal({ open, setOpen }) {
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="flex-1 bg-transparent text-slate-200 caret-accent outline-none"
+                className="min-w-0 flex-1 bg-transparent text-slate-200 caret-accent outline-none"
               />
             </form>
           </div>

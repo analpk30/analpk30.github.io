@@ -22,7 +22,7 @@ function gitLog() {
   return commits.map((c) => `${hash(c.text)} (${c.when}) ${c.text}`)
 }
 
-// close the drawer, bring the desk into view, then ask the 3D scene to knock something off
+// close the terminal, bring the desk into view, then ask the 3D scene to knock something off
 function unleashMonkey({ close, print }) {
   close()
   window.scrollTo({ top: 0, behavior: 'smooth' })
