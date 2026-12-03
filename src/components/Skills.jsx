@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import Section, { fadeUp, stagger } from './Section'
 import { skills } from '../data/portfolio'
+import { skillIcons } from './skillIcons'
 
 export default function Skills() {
   return (
@@ -12,11 +13,19 @@ export default function Skills() {
               <span className="text-slate-500">const</span> {group.category.toLowerCase()} =
             </h3>
             <div className="flex flex-wrap gap-2">
-              {group.items.map((s) => (
-                <span key={s} className="rounded border border-border bg-bg px-3 py-1 font-mono text-sm text-slate-300">
-                  {s}
-                </span>
-              ))}
+              {group.items.map((s) => {
+                const icon = skillIcons[s]
+                return (
+                  <span key={s} className="flex items-center gap-2 rounded border border-border bg-bg px-3 py-1 font-mono text-sm text-slate-300">
+                    {icon && (
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill={icon.color} aria-hidden="true">
+                        <path d={icon.path} />
+                      </svg>
+                    )}
+                    {s}
+                  </span>
+                )
+              })}
             </div>
           </motion.div>
         ))}

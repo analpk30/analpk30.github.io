@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { EASE } from './Section'
 
@@ -11,10 +11,20 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
+// the section being read: the last one whose top has passed 40% of the viewport ('' while in the hero)
+function currentSection() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  if (atBottom) return links[links.length - 1].href
+  const line = window.innerHeight * 0.4
+  const passed = links.filter((l) => document.querySelector(l.href)?.getBoundingClientRect().top <= line)
+  return passed.at(-1)?.href ?? ''
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [active, setActive] = useState('')
   const { scrollY } = useScroll()
 
   // hide while scrolling down, reveal on any scroll up
@@ -22,7 +32,11 @@ export default function Navbar() {
     const prev = scrollY.getPrevious() ?? 0
     setScrolled(y > 10)
     setHidden(y > 160 && y > prev && !open)
+    setActive(currentSection())
   })
+
+  // the page may load already scrolled (refresh, #anchor link)
+  useEffect(() => setActive(currentSection()), [])
 
   return (
     <motion.header
@@ -43,9 +57,17 @@ export default function Navbar() {
         >
           {links.map((l) => (
             <motion.li key={l.href} variants={{ hidden: { opacity: 0, y: -10 }, show: { opacity: 1, y: 0 } }}>
-              <a href={l.href} className="group relative text-slate-400 transition-colors hover:text-accent">
+              <a
+                href={l.href}
+                aria-current={active === l.href ? 'location' : undefined}
+                className={`group relative transition-colors hover:text-accent ${active === l.href ? 'text-accent' : 'text-slate-400'}`}
+              >
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
+                <span
+                  className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-accent transition-transform duration-300 group-hover:scale-x-100 ${
+                    active === l.href ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
             </motion.li>
           ))}
@@ -74,7 +96,7 @@ export default function Navbar() {
           >
             {links.map((l) => (
               <li key={l.href} className="first:pt-3 last:pb-4">
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-2 text-slate-300 hover:text-accent">
+                <a href={l.href} onClick={() => setOpen(false)} className={`block py-2 hover:text-accent ${active === l.href ? 'text-accent underline underline-offset-4' : 'text-slate-300'}`}>
                   {l.label}
                 </a>
               </li>

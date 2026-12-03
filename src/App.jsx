@@ -61,6 +61,6 @@ export default function App() {
           </a>
         </div>
       </footer>
-    </MotionConfig>
+    </MotionConfig> 
   )
 }
