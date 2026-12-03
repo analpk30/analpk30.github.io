@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import Section, { fadeUp, stagger } from './Section'
 import { projects } from '../data/portfolio'
 import { GithubIcon, ExternalIcon } from './Icons'
+import PipelineDiagram from './PipelineDiagram'
 
 export default function Projects() {
   return (
@@ -34,6 +35,7 @@ export default function Projects() {
               {p.status && <span className="ml-2 align-middle font-mono text-xs text-accent-2">● {p.status}</span>}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.description}</p>
+            {p.pipeline && <PipelineDiagram stages={p.pipeline} />}
             {p.highlights?.length > 0 && (
               <ul className="mt-4 flex-1 space-y-2">
                 {p.highlights.map((h) => (

@@ -84,6 +84,7 @@ export const projects = [
   },
   {
     title: "AI Compliance Assistant Dashboard",
+    pipeline: ["build", "test", "containerise", "deploy"],
     description:
       "An AI compliance assistant that evaluates risk, keeps audit logs and answers regulatory questions with retrieval-augmented generation, delivered through an automated build-to-cloud pipeline.",
     highlights: [
