@@ -7,7 +7,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', message: '' })
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  // No backend needed: opens the visitor's email client with the message pre-filled.
+
   const onSubmit = (e) => {
     e.preventDefault()
     const subject = encodeURIComponent(`Portfolio contact from ${form.name}`)

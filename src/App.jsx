@@ -8,6 +8,7 @@ import Projects from './components/Projects'
 import Accomplishments from './components/Accomplishments'
 import Contact from './components/Contact'
 import CustomCursor from './components/CustomCursor'
+import { ArrowUpIcon } from './components/Icons'
 import { profile } from './data/portfolio'
 import { useSmoothScroll } from './lib/useSmoothScroll'
 
@@ -42,6 +43,21 @@ export default function App() {
       </main>
       <footer className="border-t border-border py-8 text-center font-mono text-xs text-slate-500">
         Designed & built by {profile.name} · © {new Date().getFullYear()}
+        <div className="mt-6 flex justify-center">
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="group relative rounded-full border border-border p-2.5 text-slate-400 transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent"
+          >
+            <ArrowUpIcon />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded border border-border bg-surface px-2.5 py-1 whitespace-nowrap text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              back to top
+            </span>
+          </a>
+        </div>
       </footer>
     </MotionConfig>
   )

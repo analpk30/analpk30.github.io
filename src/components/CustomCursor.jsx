@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 
-// dot follows the pointer exactly; the ring trails it on a spring.
-// Only on devices with a precise pointer (mouse/trackpad) — touch keeps its default behaviour.
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)

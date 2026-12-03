@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
-// three / R3F / drei / postprocessing load as a separate chunk so the page shell paints first
 const DeskExperience = lazy(() => import('../scene/DeskExperience'))
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -25,9 +24,8 @@ export default function DeskCanvas({ className = '' }) {
   }
 
   return (
-    // caller positions this (e.g. absolute inset-0); children are positioned against it
+ 
     <div ref={wrapRef} className={className}>
-      {/* opacity/translate only: scaling would change the measured canvas size */}
       <motion.div
         className={`absolute inset-0 ${interactive ? 'cursor-grab active:cursor-grabbing' : ''}`}
         initial={{ opacity: 0, y: 16 }}
@@ -62,7 +60,6 @@ export default function DeskCanvas({ className = '' }) {
       </AnimatePresence>
 
       <div className="absolute right-4 bottom-6 z-20 flex items-center gap-2 sm:right-6">
-        {/* hint: appears when the scene becomes interactive, leaves on the first drag */}
         <AnimatePresence>
           {interactive && !rotated && (
             <motion.div

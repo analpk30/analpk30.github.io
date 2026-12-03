@@ -1,25 +1,9 @@
 import { useMemo } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
-/*
- * Animated topographic contour lines behind the hero.
- *
- * Performance design (this sits behind a WebGL scene, so it must cost ~nothing per frame):
- *  • Each cluster is its own <svg> inside a <div>; the DIV rotates. HTML elements with a CSS
- *    transform animation get their own compositor layer, so the rings are rasterised ONCE and
- *    the GPU just rotates the bitmap. (Rotating an SVG <g> instead would repaint every path,
- *    every frame.)
- *  • The travelling lights are tiny circles moving along the contours (SMIL animateMotion) on a
- *    separate layer, so each frame only repaints a few small dots. No CSS filters.
- *  • Reduced motion: no rotation (CSS) and no travelling lights.
- */
-
-// Layout space the clusters are designed in; it maps to the hero's width (1600 → 100vw).
 const SPACE_W = 1600
 const SPACE_H = 900
 
-// One cluster of nested, warped rings. Each ring's warp drifts slightly from the last,
-// which is what makes nested rings read as terrain contours.
 function contourPaths({ cx, cy, count, r0, gap, seed }) {
   const steps = 120
   const paths = []
