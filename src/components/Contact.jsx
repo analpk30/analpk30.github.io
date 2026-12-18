@@ -23,8 +23,7 @@ export default function Contact() {
       <div className="grid gap-12 md:grid-cols-2">
         <div>
           <p className="text-lg leading-relaxed">
-            I'm currently open to new opportunities. Whether you have a question, a project idea, or just want to say hi,
-            my inbox is always open.
+            Learn more about my work, discuss potential collaborations, or just say hi! I'm always open to connecting with fellow developers, tech enthusiasts, and anyone interested in AI and cloud-native systems.
           </p>
           <a href={`mailto:${profile.email}`} className="mt-6 inline-block font-mono text-accent hover:underline">
             {profile.email}
